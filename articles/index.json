@@ -1,0 +1,29 @@
+[
+  {
+    "id": "hello-world",
+    "title": "Hello World — 我的第一篇博客",
+    "date": "2026-05-18",
+    "category": "随笔",
+    "tags": ["博客", "个人"],
+    "summary": "这是我的第一篇博客文章，记录了搭建这个博客的过程和一些想法。",
+    "file": "hello-world.md"
+  },
+  {
+    "id": "js-modules-guide",
+    "title": "JavaScript 模块化开发指南",
+    "date": "2026-05-15",
+    "category": "前端",
+    "tags": ["JavaScript", "模块化", "ES Modules"],
+    "summary": "深入理解 JavaScript 模块化，从 IIFE 到 ES Modules，全面梳理模块化开发的最佳实践。",
+    "file": "js-modules-guide.md"
+  },
+  {
+    "id": "css-layout-tips",
+    "title": "现代 CSS 布局技巧",
+    "date": "2026-05-10",
+    "category": "前端",
+    "tags": ["CSS", "布局", "Flexbox", "Grid"],
+    "summary": "掌握 Flexbox 和 Grid 布局，让你的页面布局更加灵活和高效。",
+    "file": "css-layout-tips.md"
+  }
+]

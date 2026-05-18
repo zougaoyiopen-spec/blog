@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#/" class="site-title">My Blog</a>
+      <nav class="site-nav">
+        <a href="#/">Home</a>
+      </nav>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search articles...">
+      </div>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="app">
+      <div class="loading">Loading...</div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 My Blog. Powered by vanilla HTML/CSS/JS.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
