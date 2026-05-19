@@ -9,6 +9,15 @@
     "file": "hello-world.md"
   },
   {
+    "id": "stm32-fft-tutorial",
+    "title": "STM32-HAL库 FFT 测频率幅度教程",
+    "date": "2026-05-19",
+    "category": "嵌入式",
+    "tags": ["STM32", "FFT", "HAL库", "DSP", "单片机"],
+    "summary": "基于 STM32F407VET6，使用 CubeMX 与 Keil5，逐步实现 FFT 测量采样信号的频率和幅度。",
+    "file": "stm32-fft-tutorial.md"
+  },
+  {
     "id": "js-modules-guide",
     "title": "JavaScript 模块化开发指南",
     "date": "2026-05-15",
