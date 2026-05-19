@@ -14,7 +14,7 @@ arm_cmplx_mag_f32(fft_inputbuf, fft_outputbuf, FFT_LENGTH);
 
 快速傅里叶变换（FFT）是一种有效计算离散傅里叶变换（DFT）的算法，它将信号从**时域转换到频域**。通过频域分析，可以更容易地理解和处理信号的频率成分。在嵌入式系统中，特别是在像 STM32F407 这样的微控制器上，FFT 常用于音频处理、振动分析和通信等领域。
 
-![](https://i-blog.csdnimg.cn/direct/2cbee701864f455d9a0c8130442fe7f7.png)
+![](images/fft-intro.png)
 
 STM32F407 是一款基于 ARM Cortex-M4 内核的微控制器，具有 **DSP（数字信号处理）指令集**，非常适合进行快速傅里叶变换等复杂的信号处理操作。使用 CubeMX 配置 STM32 硬件外设，通过 Keil5 搭配 HAL 库开发，使得我们可以在嵌入式系统中轻松实现 FFT 功能。
 
@@ -29,7 +29,7 @@ STM32F407 是一款基于 ARM Cortex-M4 内核的微控制器，具有 **DSP（�
 
 **（1）先添加 DSP 库**
 
-![](https://i-blog.csdnimg.cn/direct/b082d96e4e9a431e9695182e4878d649.png)
+![](images/dsp-lib-1.png)
 
 **（2）添加下面三个宏**
 
@@ -37,7 +37,7 @@ STM32F407 是一款基于 ARM Cortex-M4 内核的微控制器，具有 **DSP（�
 ARM_MATH_CM4, __CC_ARM, ARM_MATH_M
 ```
 
-![](https://i-blog.csdnimg.cn/direct/eabf4429a25341bba4aa87dc96cca93d.png)
+![](images/dsp-lib-2.png)
 
 **（3）最后添加上这些头文件，OK，调用步骤完成。**
 
@@ -114,15 +114,15 @@ while (1)
 }
 ```
 
-![](https://i-blog.csdnimg.cn/direct/d7f294a41802428b8f3879c8725dde8a.png)
+![](images/code-result.png)
 
 ## FFT 结果分析
 
 FFT 结果如下图：
 
-![](https://i-blog.csdnimg.cn/direct/eb252cd994d048518dc19432a5d6e23c.png)
+![](images/fft-result-1.png)
 
-![](https://i-blog.csdnimg.cn/direct/d8a09f473ba4449e9a0275cb90f986ac.png)
+![](images/fft-result-2.png)
 
 如果大家有了解 FFT 的原理，会知道 `fft_outputbuf` 中的值并不是我们最终结果。这 1024 个点中，索引为 0 的点代表**直流偏置信号**，剩下的会关于第 512 个点对称。由于对称，我们只需要去分析前面 512 个点。
 
@@ -130,7 +130,7 @@ FFT 结果如下图：
 
 ### （1）直流偏置信号幅度
 
-![](https://latex.csdn.net/eq?U_d%3D%5Cfrac%7BU%7D%7BFFT-length%7D)
+![](images/formula-dc.png)
 
 由于单片机不能采集负电压，所以我们往往会先加上一个直流偏置。U 表示索引为 0 的点的值，FFT_length 表示 FFT 数据处理的个数。
 
@@ -138,7 +138,7 @@ FFT 结果如下图：
 
 ### （2）频率
 
-![](https://latex.csdn.net/eq?F%3D%5Cfrac%7BN*FS%7D%7BFFT-length%7D)
+![](images/formula-freq.png)
 
 N 表示数据索引即 1~512，FS 表示采样率，FFT_length 表示 FFT 数据处理的个数。（大家可以看到，我们计算出的频率是一个离散的范围）
 
@@ -147,7 +147,7 @@ N 表示数据索引即 1~512，FS 表示采样率，FFT_length 表示 FFT 数�
 
 ### （3）幅度
 
-![](https://latex.csdn.net/eq?U_a%3D%5Cfrac%7BU_n*2%7D%7BFFT-length%7D)
+![](images/formula-amp.png)
 
 Un 表示索引为 n 的点的值，FFT_length 表示 FFT 数据处理的个数。
 
